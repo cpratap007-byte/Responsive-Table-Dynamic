@@ -1,0 +1,37 @@
+ <script>function applyResponsiveTableWrapper() {
+    const tables = document.querySelectorAll("table");
+
+    tables.forEach(function (table) {
+      // Avoid re-wrapping if already done
+      if (table.parentElement.classList.contains("responsive-table-wrap")) return;
+
+      const wrapper = document.createElement("div");
+      wrapper.classList.add("responsive-table-wrap");
+
+      if (window.innerWidth <= 767) {
+        const adjustedWidth = window.innerWidth - 30; 
+        wrapper.style.maxWidth = adjustedWidth + "px";
+        wrapper.style.overflowX = "auto";
+        wrapper.style.webkitOverflowScrolling = "touch";
+        wrapper.style.margin = "0 auto";
+      }
+
+      table.parentNode.insertBefore(wrapper, table);
+      wrapper.appendChild(table);
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", applyResponsiveTableWrapper);
+
+  window.addEventListener("resize", function () {
+    const wrappers = document.querySelectorAll(".responsive-table-wrap");
+    wrappers.forEach(function (wrapper) {
+      if (window.innerWidth <= 767) {
+        const adjustedWidth = window.innerWidth - 30;
+        wrapper.style.maxWidth = adjustedWidth + "px";
+      } else {
+        wrapper.style.maxWidth = "";
+      }
+    });
+  });
+</script>
