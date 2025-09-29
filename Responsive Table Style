@@ -1,0 +1,36 @@
+ /* Mobile View: Further reduce spacing and font */
+@media (max-width: 767px) {
+.responsive-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+     margin-bottom: 20px !important;
+  }
+
+  .responsive-table-wrap table {
+    width: 100%;
+    min-width: 600px; /* Ensures scrolling instead of squeezing */
+    border-collapse: collapse;
+    margin-bottom: 0px !important;
+  }
+
+  .responsive-table-wrap colgroup col {
+    width: auto !important;
+  }
+
+  .responsive-table-wrap th,
+  .responsive-table-wrap td {
+    white-space: nowrap;
+    text-align: left;
+    padding: 10px;
+
+  }
+
+  .responsive-table-wrap table::-webkit-scrollbar {
+    height: 6px;
+  }
+  }
+
+  .responsive-table-wrap table::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 3px;
+  }
